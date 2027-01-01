@@ -190,6 +190,11 @@ uint8_t* nfc_hal_get_update_image(int type, bool force, bool* need_update) {
   info.selected = decide_image(&info);
   free_not_selected_image(&info);
 
+  if (info.selected == NULL) {
+    OSI_loge("No image found");
+    return NULL;
+  }
+
   if (info.selected == info.image2)
     OSI_logd("SYS image is selected");
   else {

@@ -80,7 +80,9 @@ bool hal_vs_get_rf_image(tNFC_HAL_VS_INFO* vs) {
                                             false, &is_need_update);
     }
   }
-  if ((!vs->is_dual_option_supported) && vs->binary == NULL) return false;
+  if (vs->binary == NULL) return false;
+  // The HW and SW registers are merged, so both images are needed.
+  if (vs->is_dual_option_supported && vs->swreg_binary == NULL) return false;
 
   if (vs->binary != NULL) {
     memcpy(&vs->rfreg_size, vs->binary + 1, vs->binary[0]);
